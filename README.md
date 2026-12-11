@@ -167,13 +167,28 @@ You can click around the mock sites yourself: `python tests/fixture_server.py`.
 
 ### Live dealership sites
 
-<!-- TODO before submitting: run the tool on real dealer homepages and paste your own numbers here.
-     Suggested: first `python -m dealer_inquiry --dry-run --file urls.txt`, then a live run on a few sites. -->
+Dry run (`--dry-run`: everything up to, but not including, clicking submit) on 10 real dealer homepages
+across several site builders (including DealerOn, Team Velocity and Dealer eProcess), visible browser, Windows:
 
-| Run | Sites | Result |
+| # | Dealership | Result |
 |---|---|---|
-| Dry run (`--dry-run`) | _fill in_ | _x / y reached a filled form_ |
-| Live | _fill in_ | _x / y confirmed_ |
+| 1 | andymohr.com | filled inquiry form (2024 GMC Hummer EV SUV 3X) |
+| 2 | wyler.com | filled inquiry form (2025 Nissan Versa) |
+| 3 | cmascolonialcadillac.com | filled inquiry form (2026 Cadillac CT5); refused headless mode with HTTP 403, worked in a visible window |
+| 4 | jallentoyota.com | **failed**: no inquiry form found on its vehicle pages |
+| 5 | toyotaofgreensboro.com | filled inquiry form (2027 Toyota Camry LE) |
+| 6 | communitycars.com | filled inquiry form (2026 Nissan Rogue SV); inventory page shows model tiles, tool drilled down |
+| 7 | lexusoffreehold.com | **blocked**: Cloudflare "Just a moment..." check on vehicle pages did not clear |
+| 8 | galpinhonda.com | filled inquiry form (2027 Honda Civic Sedan LX) |
+| 9 | folsomlakehonda.com | **blocked**: Cloudflare "Just a moment..." check did not clear |
+| 10 | hendrickcars.com | filled inquiry form (2026 GMC Sierra 1500 SLT) |
+
+**7/10 reached a filled inquiry form.** The 2 blocked sites are reported as `blocked` rather than worked around.
+J. Allen Toyota is a known gap: Community Cars, built on the same platform, works, so the difference is
+specific to that site's vehicle pages and still needs investigating.
+
+<!-- Live submissions: run e.g. `python -m dealer_inquiry https://www.andymohr.com https://www.communitycars.com`
+     and add the confirmed count here, or delete this comment if you only ran dry runs. -->
 
 The heuristics were calibrated by inspecting live dealer sites built on DealerOn, Team Velocity and Dealer eProcess, and on custom-built group sites. Each failure in a dry run was traced to its cause and became a rule change plus a mock site in `tests/sites/`. That covered the inventory links, VDP URL shapes, CTA labels and modal forms. Screenshots in `results/` show each step for review.
 
