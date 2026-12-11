@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- VDP with a two-step ePrice form in a modal (step 2 appears after "Next"),
+     a classic POST that redirects to /thank-you.htm, plus traps: trade-in and
+     test-drive buttons, a "Contact Us" nav link and a newsletter form. -->
+<html><head><meta charset="utf-8"><title>New 2025 Toyota Camry LE | Charlie Toyota</title>
+<style>body{font-family:Arial,sans-serif;margin:0;padding:0 20px}
+ .modal{position:fixed;top:30px;left:50%;transform:translateX(-50%);width:520px;background:#fff;border:1px solid #999;padding:20px;z-index:100;display:none}
+ label{display:block;margin-top:8px} #step2{display:none}</style></head>
+<body>
+<header><a href="/">Charlie Toyota</a> <a href="/new-inventory/index.htm">New Inventory</a> <a href="/contact.htm">Contact Us</a></header>
+<h1>New 2025 Toyota Camry LE</h1>
+<p>Stock 25C123 &middot; Internet Price $28,995</p>
+<p><button type="button" onclick="alert('trade tool')">Value Your Trade</button>
+   <button type="button" onclick="testDrive.style.display='block'">Schedule Test Drive</button>
+   <a href="#" class="btn btn-primary" onclick="eprice.style.display='block';return false;">Get ePrice</a></p>
+
+<div class="modal" role="dialog" id="eprice">
+  <a href="#" aria-label="Close" onclick="eprice.style.display='none';return false;">&times;</a>
+  <h2>Get ePrice: 2025 Toyota Camry LE</h2>
+  <form method="post" action="/thank-you.htm" id="epriceForm">
+    <input type="hidden" name="_next" value="/thank-you.htm">
+    <div id="step1">
+      <label for="c1">First Name</label><input id="c1" name="contact.firstName" required>
+      <label for="c2">Last Name</label><input id="c2" name="contact.lastName" required>
+      <label for="c3">Email</label><input id="c3" name="contact.email" type="email" required>
+      <label for="c4">Phone</label><input id="c4" name="contact.phone" type="tel">
+      <p><button type="button" id="next" onclick="goStep2()">Next</button></p>
+    </div>
+    <div id="step2">
+      <label for="c5">Zip Code</label><input id="c5" name="contact.zip" required>
+      <label for="c6">Preferred Contact Method</label>
+      <select id="c6" name="contact.preferredContact" required>
+        <option value="">Select...</option><option value="phone">Phone</option><option value="email">Email</option><option value="text">Text</option></select>
+      <label for="c7">Comments</label><textarea id="c7" name="comments"></textarea>
+      <p><button type="submit">Submit</button></p>
+    </div>
+  </form>
+</div>
+<div class="modal" role="dialog" id="testDrive"><h2>Schedule a Test Drive</h2>
+  <label for="t1">Date</label><input id="t1" type="date"><label for="t2">Email</label><input id="t2" type="email">
+  <button type="button">Book</button></div>
+
+<footer style="margin-top:600px"><form id="newsletter"><label for="nl">Subscribe to our newsletter</label>
+  <input id="nl" type="email" placeholder="Email"><button type="submit">Subscribe</button></form></footer>
+<script>
+function goStep2(){
+  const f = document.getElementById('epriceForm');
+  for (const id of ['c1','c2','c3']) { if (!document.getElementById(id).reportValidity()) return; }
+  step1.style.display = 'none'; step2.style.display = 'block';
+}
+</script>
+</body></html>

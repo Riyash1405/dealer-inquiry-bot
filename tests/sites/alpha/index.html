@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Mock "DealerOn-style" site: whole page wrapped in an ASP.NET <form>, dropdown
+     nav built from <button>s, promo banner + misleading links, cookie banner. -->
+<html><head><meta charset="utf-8"><title>Alpha Motors | New &amp; Used Cars in Plainfield, IN</title>
+<style>
+ body{font-family:Arial,sans-serif;margin:0}
+ header{display:flex;gap:20px;align-items:center;padding:10px 20px;border-bottom:1px solid #ccc}
+ nav>ul{display:flex;gap:16px;list-style:none;margin:0;padding:0}
+ nav li{position:relative} nav ul.dropdown{display:none;position:absolute;top:100%;background:#fff;list-style:none;padding:8px;border:1px solid #ccc}
+ nav li:hover ul.dropdown{display:block}
+ .banner{display:block;height:80px;background:gold}
+ .hero{height:420px;background:#dde}
+ .cookie{position:fixed;left:0;right:0;bottom:0;height:150px;background:#222;color:#fff;z-index:1000;padding:16px}
+</style></head>
+<body>
+<form id="aspnetForm" method="post" action="/default.aspx">
+<header>
+  <a href="/">Alpha Motors</a>
+  <nav><ul>
+    <li><a href="/">Home</a></li>
+    <li><button type="button">Used</button><ul class="dropdown"><li><a href="/searchused.aspx">Pre-Owned Vehicles</a></li></ul></li>
+    <li><button type="button">New</button><ul class="dropdown">
+        <li><a href="/searchnew.aspx">New Vehicles</a></li>
+        <li><a href="/newspecials.html">New Vehicle Specials</a></li>
+        <li><a href="/showroom.html">Model Showroom</a></li></ul></li>
+    <li><a href="/finance.aspx">Finance Center</a></li>
+    <li><a href="/service.html">Service</a></li>
+  </ul></nav>
+  <input type="search" name="q" placeholder="Search by Make, Stock #, etc."><button type="button">Search</button>
+</header>
+<a class="banner" href="/searchnew.aspx" aria-label="No Payments for 90 Days"></a>
+<div class="hero"><h1>Welcome to Alpha Motors</h1>
+  <p>Explore our <a href="/contactus.html">new vehicle inventory</a> and talk to our team.</p></div>
+<ul><li><a href="/searchnew.aspx">2957 New Cars</a></li><li><a href="/searchused.aspx">2003 Pre-Owned Cars</a></li></ul>
+<footer><a href="/searchnew.aspx">New Vehicles</a> | <a href="/contactus.aspx">Contact Us</a></footer>
+</form>
+<div class="cookie" role="alertdialog" aria-label="Cookie Consent Banner">
+  <p>This site uses cookies. You can reject targeting cookies.</p>
+  <button onclick="this.parentElement.remove()">Allow all cookies</button>
+  <button onclick="this.parentElement.remove()">Deny targeting cookies</button>
+</div>
+</body></html>

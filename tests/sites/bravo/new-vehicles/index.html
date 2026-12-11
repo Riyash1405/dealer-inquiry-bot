@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Listing that loads only when the user scrolls to the bottom (lazy loading).
+     A used vehicle link appears first in the DOM. -->
+<html><head><meta charset="utf-8"><title>New Honda Vehicles | Bravo Honda</title>
+<style>body{font-family:Arial,sans-serif} .tall{height:1600px;background:#eef} .card{border:1px solid #ccc;padding:10px;margin:10px}</style></head>
+<body>
+<h1>New Vehicles</h1>
+<p>Recently viewed: <a href="/inventory/used-2019-honda-accord-ex-1hgcv1f30ka012345/">2019 Honda Accord EX</a></p>
+<div class="tall">Filters...</div>
+<div id="list"></div>
+<div id="sentinel">Loading more vehicles...</div>
+<script>
+const io = new IntersectionObserver((entries) => {
+  if (!entries.some(e => e.isIntersecting)) return;
+  io.disconnect();
+  setTimeout(() => {
+    list.innerHTML = `
+      <div class="card"><a href="/inventory/new-2025-honda-civic-sedan-lx-2hgfe2f20sh512345/">New 2025 Honda Civic Sedan LX</a>
+        <a href="/inventory/new-2025-honda-civic-sedan-lx-2hgfe2f20sh512345/">View Details</a></div>
+      <div class="card"><a href="/inventory/new-2025-honda-cr-v-ex-7fars4h51se012345/">New 2025 Honda CR-V EX</a></div>`;
+    sentinel.textContent = '';
+  }, 500);
+});
+io.observe(sentinel);
+</script>
+</body></html>

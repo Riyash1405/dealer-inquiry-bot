@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- <div>-only form (no <form> element) in a modal. It needs a field that is not
+     marked required ("How did you hear about us?"): the first submit shows an
+     error, the tool fills it and submits again. Success is announced with alert(). -->
+<html><head><meta charset="utf-8"><title>2026 Kia Sportage LX | Echo Kia</title>
+<style>body{font-family:Arial,sans-serif;margin:0;padding:0 20px}
+ .modal{position:fixed;top:40px;left:50%;transform:translateX(-50%);width:480px;background:#fff;border:1px solid #999;padding:20px;z-index:50;display:none}
+ .f{margin:8px 0} .error{color:#c00}</style></head>
+<body>
+<h1>2026 Kia Sportage LX</h1><p>VIN 5XYK33DG1TG123456</p>
+<div class="btn" role="button" tabindex="0" onclick="m.style.display='block'">Request More Info</div>
+<div class="modal" id="m">
+  <h2>Request More Information</h2>
+  <div class="f"><input id="n" placeholder="Name"></div>
+  <div class="f"><input id="e" placeholder="Email Address"></div>
+  <div class="f"><input id="p" placeholder="Phone"></div>
+  <div class="f"><input id="h" placeholder="How did you hear about us?"><div id="herr" class="error"></div></div>
+  <div class="f"><textarea id="q" placeholder="Your question"></textarea></div>
+  <span class="btn submit-btn" role="button" tabindex="0" onclick="send()">Send Request</span>
+</div>
+<script>
+async function send(){
+  const val = id => document.getElementById(id).value.trim();
+  if (!val('h')) { herr.textContent = 'This field is required.'; h.setAttribute('aria-invalid', 'true'); return; }
+  herr.textContent = ''; h.removeAttribute('aria-invalid');
+  await fetch('/api/lead', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({name: val('n'), email: val('e'), phone: val('p'), heard: val('h'), question: val('q')})});
+  alert('Thank you! Your inquiry has been received.');
+  m.style.display = 'none';
+}
+</script>
+</body></html>

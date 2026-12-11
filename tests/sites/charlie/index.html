@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Mock "Dealer.com-style" site: the inventory links only exist after hovering
+     the "Shop" menu (mega-menu rendered on demand). -->
+<html><head><meta charset="utf-8"><title>Charlie Toyota | Toyota Dealer in Mechanicsburg</title>
+<style>body{font-family:Arial,sans-serif;margin:0;padding:0 20px} #mega{position:absolute;background:#fff;border:1px solid #ccc;padding:10px}</style></head>
+<body>
+<header><a href="/">Charlie Toyota</a>
+  <nav><button type="button" id="shop">Shop</button> <a href="/specials/new.htm">New Specials</a>
+       <a href="/service/index.htm">Service</a> <a href="/contact.htm">Contact Us</a></nav>
+  <div id="megaHolder"></div></header>
+<h1>Charlie Toyota</h1>
+<script>
+document.getElementById('shop').addEventListener('mouseenter', () => {
+  if (document.getElementById('mega')) return;
+  megaHolder.innerHTML = '<div id="mega"><a href="/new-inventory/index.htm">Shop New</a> ' +
+                         '<a href="/used-inventory/index.htm">Shop Used</a></div>';
+});
+</script>
+</body></html>

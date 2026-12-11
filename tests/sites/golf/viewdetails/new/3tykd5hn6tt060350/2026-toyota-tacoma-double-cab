@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- VDP whose only inquiry trigger is a plain <div> with a JS click handler and
+     cursor:pointer ("Send us a message"). Floating labels, a custom (non-input)
+     contact-method dropdown, a pre-ticked SMS consent box, and a honeypot that
+     looks like an e-mail box but sits in a .honeypot wrapper. -->
+<html><head><meta charset="utf-8"><title>New 2026 Toyota Tacoma SR | Golf Toyota</title>
+<style>body{font-family:Arial,sans-serif;margin:0;padding:0 20px}
+ .act{display:inline-block;margin-right:16px;cursor:pointer} .act img{width:14px;height:14px;background:#999}
+ .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:900}
+ .modal{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:560px;background:#fff;padding:20px;display:none;z-index:901;max-height:90vh;overflow:auto}
+ .field{position:relative;margin:14px 0} .field label{position:absolute;left:8px;top:-9px;font-size:11px;background:#fff}
+ .field input,.field textarea{width:95%;padding:8px}
+ .dd{border:1px solid #aaa;padding:8px;cursor:pointer;width:200px}
+ .cookie{position:fixed;left:0;right:0;bottom:0;background:#c00;color:#fff;padding:14px;z-index:800}
+ .cookie .ok{display:inline-block;background:#fff;color:#c00;padding:4px 14px;cursor:pointer}</style></head>
+<body>
+<div class="back" style="cursor:pointer">Back to inventory</div>
+<h1>2026 Toyota Tacoma SR</h1>
+<div>Vin: 3TYKD5HN6TT060350 &middot; Stock: TT060350</div>
+<div class="actions">
+  <div class="act" id="print"><img alt="">Print</div>
+  <div class="act" id="msg"><img alt="">Send us a message</div>
+  <div class="act" id="txt"><img alt="">Text a link</div>
+</div>
+<p><span style="cursor:pointer">Unlock Smart Price</span> <span style="cursor:pointer">Claim Trade-In Bonus Offer</span></p>
+<div class="overlay" id="ov"></div>
+<div class="modal" id="modal" role="dialog">
+  <h1>CONTACT US</h1><h3>2026 Toyota Tacoma SR</h3>
+  <div id="formBox">
+    <h5>Send a message</h5>
+    <div class="honeypot" aria-label="honeypot"><input type="text" id="hp" placeholder="Email"></div>
+    <div class="field"><input id="fn" aria-label="First Name*"><label for="fn">First Name*</label></div>
+    <div class="field"><input id="ln" aria-label="Last Name*"><label for="ln">Last Name*</label></div>
+    <div>Preferred Contact Method* <div class="dd">Email &#9662;</div></div>
+    <div class="field"><input id="em" aria-label="Email Address*"><label for="em">Email Address*</label></div>
+    <div class="field"><input id="ph" aria-label="Phone Number"><label for="ph">Phone Number</label></div>
+    <div class="field"><input id="zp" aria-label="Zip Code"><label for="zp">Zip Code</label></div>
+    <div class="field"><textarea id="cm" aria-label="Comments"></textarea><label for="cm">Comments</label></div>
+    <button type="button" id="send">Send Message</button>
+    <div><input type="checkbox" checked id="sms"> I consent to receive text messages. Reply STOP to opt-out.</div>
+    <div id="err" style="color:#c00"></div>
+  </div>
+</div>
+<div class="cookie">We use cookies to optimize your experience. <span class="ok" onclick="this.parentElement.remove()">Ok</span></div>
+<script>
+// A JS click handler, no onclick attribute, no button role: the "Vue component" case.
+document.getElementById('msg').addEventListener('click', () => { ov.style.display = 'block'; modal.style.display = 'block'; });
+document.getElementById('print').addEventListener('click', () => {});
+document.getElementById('send').addEventListener('click', async () => {
+  const v = id => document.getElementById(id).value.trim();
+  if (!v('fn') || !v('ln') || !/@/.test(v('em'))) { err.textContent = 'Please complete all required fields.'; return; }
+  await fetch('/api/lead', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({first: v('fn'), last: v('ln'), email: v('em'), phone: v('ph'), zip: v('zp'), comments: v('cm'), website: v('hp')})});
+  formBox.innerHTML = '<h3>Thank you!</h3><p>Your message has been sent. We will contact you shortly.</p>';
+});
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Inline form protected by a visible "I'm not a robot" checkbox. The tool must stop and report it. -->
+<html><head><meta charset="utf-8"><title>2025 Subaru Outback Premium</title></head>
+<body style="font-family:Arial,sans-serif"><h1>2025 Subaru Outback Premium</h1>
+<button type="button" onclick="document.getElementById('f').scrollIntoView()">Check Availability</button>
+<form id="f" method="post" action="/thank-you.html">
+  <label for="a">First Name</label><input id="a" name="first" required>
+  <label for="b">Last Name</label><input id="b" name="last" required>
+  <label for="c">Email</label><input id="c" name="email" type="email" required>
+  <label for="d">Phone</label><input id="d" name="phone" type="tel">
+  <iframe title="reCAPTCHA" src="/recaptcha/api2/anchor?k=test&amp;size=normal" width="304" height="78"></iframe>
+  <button type="submit">Send</button>
+</form></body></html>

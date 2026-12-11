@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- VDP: "Confirm Availability" opens a modal whose content swaps once after it
+     appears; <div>-based form (no <form> of its own) inside the page-wide ASP.NET
+     form; JS validation; fetch() submit; thank-you replaces the modal body.
+     Traps: "Value Your Trade" modal, chat widget input, similar-vehicle buttons. -->
+<html><head><meta charset="utf-8"><title>2025 Ford Mustang For Sale Plainfield IN | C19471</title>
+<style>
+ body{font-family:Arial,sans-serif;margin:0;padding:0 20px}
+ .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;display:none}
+ .modal{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:560px;background:#fff;z-index:2001;display:none;padding:20px;max-height:90vh;overflow:auto}
+ .row{margin:8px 0} .row label{display:inline-block;width:120px}
+ .error{color:#c00}
+ .chat{position:fixed;right:10px;bottom:10px;width:260px;background:#eee;z-index:1500;padding:8px}
+ .cookie{position:fixed;left:0;right:280px;bottom:0;height:120px;background:#222;color:#fff;z-index:1000;padding:16px}
+ .spacer{height:600px}
+</style></head>
+<body>
+<form id="aspnetForm" method="post" action="/vdp.aspx">
+  <header><a href="/">Alpha Motors</a> <a href="/searchnew.aspx">New Vehicles</a> <a href="/contactus.aspx">Contact Us</a>
+    <input type="search" placeholder="Search by Make, Stock #, etc."><button type="button">Search</button></header>
+  <h1>2025 Ford Mustang EcoBoost Premium</h1>
+  <div>VIN: 1FA6P8TH7S5114367 &middot; Stock #: C19471 &middot; Andy's Low Price: $37,507</div>
+  <p>
+    <button type="button" onclick="openTrade()">Value Your Trade</button>
+    <button type="button" class="btn btn-primary" onclick="openLead()">Confirm Availability</button>
+    <button type="button">Explore Payments</button>
+    <a href="/windowsticker.aspx?vin=1FA6P8TH7S5114367">View Window Sticker</a>
+  </p>
+  <div class="spacer"></div>
+  <section><h2>Vehicles You Might Like</h2>
+    <div><a href="/new-Avon-2026-Nissan-Z-Performance-JN1BZ4BH3TM501621">2026 Nissan Z Performance</a>
+      <button type="button" onclick="alert('wrong vehicle')">Confirm Availability</button></div></section>
+
+<div class="backdrop" id="bd"></div>
+<div class="modal" role="dialog" aria-modal="true" id="leadModal">
+  <button type="button" aria-label="Close" onclick="closeAll()">&times;</button>
+  <div id="leadBody"></div>
+</div>
+<div class="modal" role="dialog" id="tradeModal">
+  <button type="button" aria-label="Close" onclick="closeAll()">&times;</button>
+  <h2>Value Your Trade</h2>
+  <div class="row"><label for="tvin">Trade VIN</label><input id="tvin"></div>
+  <div class="row"><label for="tmi">Mileage</label><input id="tmi"></div>
+  <div class="row"><label for="tem">Email</label><input id="tem" type="email"></div>
+  <button type="button">Get Trade Value</button>
+</div>
+</form>
+<div class="chat"><div>Jessica: I'm online! How can I help?</div>
+  <input type="text" aria-label="Type your message" placeholder="Type your message"><button type="button">Send</button></div>
+<div class="cookie" role="alertdialog" aria-label="Cookie Consent Banner"><p>We use cookies.</p>
+  <button onclick="this.parentElement.remove()">Allow all cookies</button>
+  <button onclick="this.parentElement.remove()">Deny targeting cookies</button></div>
+
+<script>
+function closeAll(){ for (const id of ['bd','leadModal','tradeModal']) document.getElementById(id).style.display='none'; }
+function openTrade(){ bd.style.display='block'; tradeModal.style.display='block'; }
+function openLead(){
+  bd.style.display='block'; leadModal.style.display='block';
+  leadBody.innerHTML = '<h2>Request Sale Price</h2><p>Loading...</p>';
+  setTimeout(() => {
+    leadBody.innerHTML = `
+      <h2>Confirm Availability</h2>
+      <p>2025 Ford Mustang EcoBoost Premium &middot; VIN: 1FA6P8TH7S5114367</p>
+      <p>*Required Fields</p>
+      <div class="row"><label for="fn">*First Name:</label><input id="fn" name="ctl00$Lead$txtFirstName" placeholder="First Name"></div>
+      <div class="row"><label for="ln">*Last Name:</label><input id="ln" name="ctl00$Lead$txtLastName" placeholder="Last Name"></div>
+      <div class="row"><label for="em">*Email:</label><input id="em" name="ctl00$Lead$txtEmail" placeholder="Email Address"></div>
+      <div class="row"><label for="ph">*Phone:</label><input id="ph" name="ctl00$Lead$txtPhone" placeholder="Phone Number"></div>
+      <div class="row"><label for="cm">Comments:</label><textarea id="cm" name="ctl00$Lead$txtComments" placeholder="Comments"></textarea></div>
+      <p>By submitting your information, you consent to Alpha Motors contacting you.</p>
+      <button type="button" id="leadSubmit" onclick="submitLead()">Submit</button>
+      <div id="leadErr" class="error"></div>`;
+  }, 600);
+}
+async function submitLead(){
+  const v = id => document.getElementById(id).value.trim();
+  const errs = [];
+  if (!v('fn')) errs.push('First name is required');
+  if (!v('ln')) errs.push('Last name is required');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em'))) errs.push('Please enter a valid email');
+  if (v('ph').replace(/\D/g,'').length !== 10) errs.push('Please enter a valid phone number');
+  if (errs.length) { leadErr.textContent = errs.join('. '); return; }
+  leadSubmit.disabled = true; leadSubmit.textContent = 'Sending...';
+  const r = await fetch('/api/lead', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({first: v('fn'), last: v('ln'), email: v('em'), phone: v('ph'), comments: v('cm'), vin: '1FA6P8TH7S5114367'})});
+  const j = await r.json();
+  setTimeout(() => {
+    leadBody.innerHTML = j.ok
+      ? '<h2>Thank You!</h2><p>Your request has been submitted. A member of our team will contact you shortly.</p>'
+      : '<p>Sorry, there was a problem.</p>';
+  }, 700);
+}
+</script>
+</body></html>

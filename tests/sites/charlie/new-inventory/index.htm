@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Listing rendered inside a web component's shadow DOM. -->
+<html><head><meta charset="utf-8"><title>New Toyota Inventory | Charlie Toyota</title></head>
+<body style="font-family:Arial,sans-serif">
+<h1>New Inventory</h1>
+<inventory-results></inventory-results>
+<script>
+customElements.define('inventory-results', class extends HTMLElement {
+  connectedCallback() {
+    const root = this.attachShadow({mode: 'open'});
+    root.innerHTML = '<p>Loading...</p>';
+    setTimeout(() => {
+      root.innerHTML = `
+        <style>.card{border:1px solid #ccc;margin:8px;padding:8px}</style>
+        <div class="card">Similar used: <a href="/used/Toyota/2019-Toyota-Camry-Mechanicsburg-11aa22bb33cc44dd55ee66ff77889900.htm">2019 Toyota Camry SE</a></div>
+        <div class="card"><a href="/new/Toyota/2025-Toyota-Camry-Mechanicsburg-2ae8c4b9ac181c2e4c0ad0c1d8bd0ff7.htm">2025 Toyota Camry LE</a></div>
+        <div class="card"><a href="/new/Toyota/2025-Toyota-RAV4-Mechanicsburg-9f8e7d6c5b4a39281706f5e4d3c2b1a0.htm">2025 Toyota RAV4 XLE</a></div>`;
+    }, 800);
+  }
+});
+</script>
+</body></html>

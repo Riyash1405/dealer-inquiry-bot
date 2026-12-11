@@ -1,0 +1,13 @@
+# One dealership homepage per line. Lines starting with # are ignored.
+# Try new sites with --dry-run first: a live run sends a real (labelled) test lead.
+# python -m dealer_inquiry --dry-run --file urls.example.txt
+https://www.andymohr.com
+https://wyler.com
+https://www.cmascolonialcadillac.com
+https://www.jallentoyota.com
+https://www.toyotaofgreensboro.com
+https://www.communitycars.com
+https://www.lexusoffreehold.com
+https://www.galpinhonda.com
+https://www.folsomlakehonda.com
+https://www.hendrickcars.com

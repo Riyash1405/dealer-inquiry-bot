@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- VDP whose lead form lives in an <iframe> (third-party form provider style).
+     "Get ePrice" only scrolls to it. -->
+<html><head><meta charset="utf-8"><title>New 2025 Honda Civic Sedan LX | Bravo Honda</title>
+<style>body{font-family:Arial,sans-serif;margin:0;padding:0 20px} .main{display:flex;gap:30px} .photos{width:600px;height:400px;background:#ddd}</style></head>
+<body>
+<header><a href="/">Bravo Honda</a> <a href="/new-vehicles/">New Vehicles</a> <a href="/contact-us/">Contact Us</a></header>
+<h1>New 2025 Honda Civic Sedan LX</h1>
+<p>VIN 2HGFE2F20SH512345 &middot; MSRP $25,345</p>
+<p><button type="button" onclick="document.getElementById('lead').scrollIntoView()">Get ePrice</button>
+   <a href="/finance/apply/">Apply for Financing</a>
+   <button type="button">Text Us</button></p>
+<div class="main">
+  <div class="photos"></div>
+  <aside><h2>Questions about this vehicle?</h2>
+    <iframe id="lead" title="Contact form" src="/forms/lead-frame.html?vin=2HGFE2F20SH512345" width="440" height="700" style="border:1px solid #ccc"></iframe>
+  </aside>
+</div>
+</body></html>

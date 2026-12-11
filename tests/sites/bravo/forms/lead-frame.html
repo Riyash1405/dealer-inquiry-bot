@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Gravity-Forms-like form: split name with labels "First"/"Last", phone mask,
+     custom-styled required consent checkbox (real input is invisible), an
+     off-screen honeypot, and a classic full-page POST that redirects the iframe
+     to a thank-you page. -->
+<html><head><meta charset="utf-8"><title>Lead form</title>
+<style>body{font-family:Arial,sans-serif;font-size:14px}
+ label{display:block;margin-top:8px} fieldset{border:0;padding:0}
+ .name span{display:inline-block;width:45%} .consent{position:relative;margin-top:10px}
+ .consent input{opacity:0;position:absolute;left:0;top:2px}
+ .consent label{padding-left:22px} .consent label:before{content:'';position:absolute;left:0;top:2px;width:14px;height:14px;border:1px solid #333}</style></head>
+<body>
+<form method="post" action="/forms/submit" id="gform_3">
+  <input type="hidden" name="_next" value="/forms/thanks.html">
+  <input type="hidden" name="vin" value="">
+  <fieldset class="name"><legend>Name *</legend>
+    <span><input type="text" id="input_3_1_3" name="input_1.3" required aria-required="true"><label for="input_3_1_3">First</label></span>
+    <span><input type="text" id="input_3_1_6" name="input_1.6" required aria-required="true"><label for="input_3_1_6">Last</label></span>
+  </fieldset>
+  <label for="input_3_2">Email *</label><input type="email" id="input_3_2" name="input_2" required>
+  <label for="input_3_3">Phone *</label><input type="tel" id="input_3_3" name="input_3" required>
+  <label for="input_3_4">Questions / Comments</label><textarea id="input_3_4" name="input_4"></textarea>
+  <div class="consent"><input type="checkbox" id="input_3_5" name="input_5" value="1" required>
+    <label for="input_3_5">I agree to the Terms and Privacy Policy</label></div>
+  <div style="position:absolute;left:-9999px"><label for="website">Website</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  <p><input type="submit" value="Send" class="gform_button button"></p>
+</form>
+<script>
+document.querySelector('[name=vin]').value = new URLSearchParams(location.search).get('vin') || '';
+const ph = document.getElementById('input_3_3');
+ph.addEventListener('input', (e) => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 10);
+  e.target.value = d.length > 6 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0,3)}) ${d.slice(3)}` : d;
+});
+</script>
+</body></html>
